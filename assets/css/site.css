@@ -54,7 +54,7 @@ main, section, header, footer { overflow-x: clip; }
 .topnav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ink);
                    transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .topnav a:hover::after, .topnav a:focus-visible::after { transform: scaleX(1); }
-.band { display: grid; grid-template-rows: 1fr auto; padding: 18px var(--m) 24px; min-width: 0; }
+.band { display: grid; grid-template-rows: 1fr auto; padding: 18px var(--m) clamp(48px, 9vh, 110px); min-width: 0; }
 .band .row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 28px; padding-bottom: 8px; }
 .band .what { text-align: right; }
 .band .lead { max-width: 36em; }
