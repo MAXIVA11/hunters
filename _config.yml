@@ -25,6 +25,8 @@ feed:
   path: feed.xml
 
 defaults:
+  - scope: { path: "" }
+    values: { image: /assets/maxiva11-penguin.png }
   - scope: { path: "", type: posts }
     values: { layout: post }
 
