@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<main>
+  <header class="bar grainy">
+    <a class="mark" href="{{ '/' | relative_url }}" aria-label="MAXIVA11 Hunters home">MAXIVA11</a>
+    <nav aria-label="Site">
+      <a href="{{ '/#writeups' | relative_url }}">Write-ups</a>
+      <a href="{{ '/#rules' | relative_url }}">Rules</a>
+      <a href="{{ '/#contact' | relative_url }}">Contact</a>
+    </nav>
+  </header>
+
+  <article>
+    <div class="posthead">
+      <div class="titlerow">
+        <h1 data-in>{{ page.title }}</h1>
+        <p class="when" data-in style="--d:60ms">{{ page.kind | default: "write-up" }}<br>{{ page.date | date: "%-d %B %Y" }}</p>
+      </div>
+      {% if page.summary %}<p class="sum" data-in style="--d:80ms">{{ page.summary }}</p>{% endif %}
+    </div>
+    <div class="postbody">
+      <div class="prose">
+        {{ content }}
+      </div>
+      <aside class="frame" aria-label="Specimen label">
+        <div class="case">
+          <figure class="on">
+            <span class="pinhead" aria-hidden="true"></span>
+            <img src="{{ '/assets/specimens/' | append: page.specimen | append: '.png' | relative_url }}" alt="Engraved {{ page.latin }}, pinned">
+            <figcaption>
+              <b>{{ page.latin }}</b>
+              <ul class="facts">
+                <li><span>Pinned</span>{{ page.date | date: "%-d %B %Y" }}</li>
+                {% if page.kind %}<li><span>Kind</span>{{ page.kind }}</li>{% endif %}
+                {% if page.platform %}<li><span>Platform</span>{{ page.platform }}</li>{% endif %}
+                {% if page.vendor %}<li><span>Vendor</span>{{ page.vendor }}</li>{% endif %}
+                {% if page.product %}<li><span>Product</span>{{ page.product }}</li>{% endif %}
+                {% if page.cve %}<li><span>CVE</span>{{ page.cve }}</li>{% endif %}
+                {% if page.severity %}<li><span>Severity</span>{{ page.severity }}</li>{% endif %}
+                {% if page.fixed_in %}<li><span>Fixed in</span>{{ page.fixed_in }}</li>{% endif %}
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </aside>
+    </div>
+    <div class="endnote">
+      {% if page.advisory %}<a class="btn" href="{{ page.advisory }}">Vendor advisory</a>{% endif %}
+      {% if page.original %}<a class="btn" href="{{ page.original }}">Original on GitHub</a>{% endif %}
+      <a class="btn" href="{{ '/#writeups' | relative_url }}">All write-ups</a>
+    </div>
+  </article>
+</main>

@@ -1,0 +1,5 @@
+<figure{% if include.on %} class="on"{% endif %}>
+  <span class="pinhead" aria-hidden="true"></span>
+  <img src="{{ '/assets/specimens/' | append: include.specimen | append: '.png' | relative_url }}" alt="Engraved {{ include.latin }}, pinned" loading="lazy">
+  <figcaption><b>{{ include.latin }}</b>{{ include.note }}</figcaption>
+</figure>

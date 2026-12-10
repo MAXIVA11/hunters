@@ -1,0 +1,51 @@
+# Research and tools that live elsewhere (GitHub). Write-ups on this site come from _posts
+# and are listed above these automatically. specimen = a file in assets/specimens/ (no .png).
+- name: Inside Trellix DLP Endpoint
+  kind: field guide
+  year: 2026
+  url: https://github.com/MAXIVA11/TrellixDLPDump
+  specimen: goliath
+  latin: Goliathus cacicus
+  note: How Trellix (McAfee) DLP Endpoint works, component by component, with dlpdump, a read-only inspector.
+- name: NextGenSFC
+  kind: tool
+  year: 2026
+  url: https://github.com/MAXIVA11/NextGenSFC
+  specimen: magnus
+  latin: Goliathus magnus
+  note: A better sfc /scannow. Lists the corrupt files, gives real exit codes and JSON, and adds an unelevated signature sweep.
+- name: LOTUS
+  kind: tool
+  year: 2026
+  url: https://github.com/MAXIVA11/LOTUS
+  specimen: hercules
+  latin: Scarabaeus hercules
+  note: Offline USB device control for Windows and Linux, with a local policy and a trusted device list.
+- name: CloakDLP
+  kind: tool
+  year: 2026
+  url: https://github.com/MAXIVA11/CloakDLP
+  specimen: chorinaeus
+  latin: Scarabaeus chorinaeus
+  note: Catches every credit card entry as it happens and scores where it went. Never logs the card number.
+- name: PulseTP
+  kind: protocol
+  year: 2026
+  url: https://github.com/MAXIVA11/PulseTP
+  specimen: molossus
+  latin: Scarabaeus molossus
+  note: A network protocol where the timing between UDP packets is the payload, not their contents.
+- name: SecgresDB
+  kind: tool
+  year: 2026
+  url: https://github.com/MAXIVA11/SecgresDB
+  specimen: tityus
+  latin: Scarabaeus tityus
+  note: Scans PostgreSQL databases for sensitive data.
+- name: PingMeMaybe
+  kind: tool
+  year: 2025
+  url: https://github.com/MAXIVA11/PingMeMaybe
+  specimen: sacer
+  latin: Scarabaeus sacer
+  note: A covert channel that moves files inside encrypted ICMP echo requests.

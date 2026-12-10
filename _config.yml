@@ -1,0 +1,35 @@
+# MAXIVA11 Hunters: write-ups site (GitHub Pages, Jekyll)
+title: MAXIVA11 Hunters
+description: >-
+  MAXIVA11 Hunters finds security bugs in Windows software, endpoint agents and cloud
+  platforms, and writes them up once the vendor ships the fix.
+url: https://maxiva11.github.io
+baseurl: /hunters
+lang: en
+
+# Contact. Leave a value empty to hide it.
+github: MAXIVA11
+linkedin_url: ""          # paste the MAXIVA11 Hunters company page URL here
+email: ""                 # optional; when set, the contact section shows it instead of GitHub
+
+permalink: /writeups/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - tools
+  - README.md
+  - .taste-skill
+  - preview

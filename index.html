@@ -1,0 +1,129 @@
+---
+layout: default
+---
+<main>
+  <header class="hero">
+    <div class="plate grainy">
+      <img src="{{ '/assets/specimens/plate-goliath.png' | relative_url }}" width="1800" height="2283"
+           alt="Engraved plate of two Goliath beetles, printed in black on acid green">
+      <div class="led" hidden>
+        <span class="lbl">Next hunt<br>starts in</span>
+        <svg role="img" aria-label="Countdown to the next hunt"></svg>
+        <span class="sr" aria-live="polite"></span>
+      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a class="keep" href="#writeups">Write-ups</a>
+        <a href="#rules">Rules</a>
+        <a href="#hunt">What we hunt</a>
+        <a class="keep" href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="band">
+      <div class="row">
+        <p class="lead">MAXIVA11 Hunters finds security bugs in Windows software, endpoint agents and cloud platforms, and writes them up once the vendor ships the fix.</p>
+        <a class="btn" href="#writeups">Read the write-ups</a>
+      </div>
+      <h1 class="name" aria-label="MAXIVA11 Hunters">MAXIVA11</h1>
+    </div>
+  </header>
+
+  <section class="hunt" id="hunt" aria-labelledby="hunt-h">
+    <h2 class="h2" id="hunt-h" data-in>What we hunt</h2>
+    <ul class="poster">
+      <li data-in><span class="w">Windows</span><span class="d">local privilege escalation</span></li>
+      <li data-in style="--d:60ms"><span class="w">Agents</span><span class="d">EDR, DLP and updaters</span></li>
+      <li data-in style="--d:120ms"><span class="w">Identity</span><span class="d">sign-in and access control</span></li>
+      <li data-in style="--d:180ms"><span class="w">Cloud</span><span class="d">tenant isolation</span></li>
+      <li data-in style="--d:240ms"><span class="w">DFIR</span><span class="d">forensic platforms</span></li>
+    </ul>
+  </section>
+
+  <section class="rules grainy" id="rules" aria-labelledby="rules-h">
+    <div class="pin"><div><h2 id="rules-h">Dead bugs</h2><p>Nothing gets pinned here until the vendor has shipped the fix.</p></div></div>
+    <div class="pass">
+      <div class="step" data-in>
+        <div class="win" data-ui>
+          <div class="bar"><span>found.exe</span><span class="x" aria-hidden="true">&times;</span></div>
+          <div class="body"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 31 29H1Z" fill="#ff0"/><path d="M16 2 31 29H1Z" fill="none" stroke="#000" stroke-width="1.5"/><rect x="14.5" y="10" width="3" height="11" fill="#000"/><rect x="14.5" y="23" width="3" height="3" fill="#000"/></svg><span>Bug found. Reproduced, with a clean control.</span></div>
+          <div class="btns"><span>Next</span></div>
+        </div>
+        <p><b>A bug is found.</b>It counts once there is a working proof of concept, a negative control and a recording of the real impact.</p>
+      </div>
+      <div class="step" data-in>
+        <div class="win" data-ui>
+          <div class="bar"><span>report.exe</span><span class="x" aria-hidden="true">&times;</span></div>
+          <div class="body"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="14.5" y="13" width="3" height="11" fill="#000080"/><rect x="14.5" y="7.5" width="3" height="3" fill="#000080"/></svg><span>Sent privately to the vendor.</span></div>
+          <div class="btns"><span>Next</span></div>
+        </div>
+        <p><b>The vendor hears first.</b>Through its own channel: the MSRC portal, Bugcrowd, HackerOne or the vendor's security team. Nothing goes public.</p>
+      </div>
+      <div class="step" data-in>
+        <div class="win" data-ui>
+          <div class="bar"><span>patch.exe</span><span class="x" aria-hidden="true">&times;</span></div>
+          <div class="body"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 31 29H1Z" fill="#ff0"/><path d="M16 2 31 29H1Z" fill="none" stroke="#000" stroke-width="1.5"/><rect x="14.5" y="10" width="3" height="11" fill="#000"/><rect x="14.5" y="23" width="3" height="3" fill="#000"/></svg><span>Fix shipped. Update now.</span></div>
+          <div class="btns"><span>Update</span><span>Later</span></div>
+        </div>
+        <p><b>The vendor fixes it.</b>We wait for the patch. When a report comes back as "works as designed", we make the case again.</p>
+      </div>
+      <div class="step" data-in>
+        <div class="win" data-ui>
+          <div class="bar"><span>pin.exe</span><span class="x" aria-hidden="true">&times;</span></div>
+          <div class="body"><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="14.5" y="13" width="3" height="11" fill="#000080"/><rect x="14.5" y="7.5" width="3" height="3" fill="#000080"/></svg><span>Specimen pinned. Write-up published.</span></div>
+          <div class="btns"><span>Read</span></div>
+        </div>
+        <p><b>Only then is it pinned here.</b>What the bug was, how it worked, which versions it hit and which version fixes it.</p>
+      </div>
+      <div class="step" data-in>
+        <div class="win mascot" data-ui>
+          <div class="bar"><span>maxiva11.exe</span><span class="x" aria-hidden="true">&times;</span></div>
+          <div class="body"><img src="{{ '/assets/maxiva11-penguin.png' | relative_url }}" width="800" height="800" loading="lazy"
+               alt="The MAXIVA11 mascot in ink: half penguin, half machine, on an acid-green shard"></div>
+        </div>
+        <p><b>Max Ivankovsky</b>Cyber security engineer, hunting as MAXIVA11. The half-penguin, half-machine is the crew's mascot.</p>
+      </div>
+    </div>
+  </section>
+
+  {%- assign items = "" | split: "" -%}
+  <section class="index" id="writeups" aria-labelledby="w-h">
+    <h2 class="h2" id="w-h" data-in>Write-ups and tools</h2>
+    <ol class="names" reversed>
+      {%- for post in site.posts %}
+      <li data-in style="--d:{{ forloop.index0 | times: 50 }}ms"><a href="{{ post.url | relative_url }}"{% if forloop.first %} class="on"{% endif %}>
+        <span class="thumb"><img src="{{ '/assets/specimens/' | append: post.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></span>
+        <span class="n">{{ post.short | default: post.title }}</span><span class="k">{{ post.kind }} &middot; {{ post.date | date: "%Y" }}</span></a></li>
+      {%- endfor %}
+      {%- for it in site.data.index %}
+      <li data-in style="--d:{{ forloop.index0 | plus: site.posts.size | times: 50 }}ms"><a href="{{ it.url }}"{% if forloop.first and site.posts.size == 0 %} class="on"{% endif %}>
+        <span class="thumb"><img src="{{ '/assets/specimens/' | append: it.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></span>
+        <span class="n">{{ it.name }}</span><span class="k">{{ it.kind }} &middot; {{ it.year }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    <div class="frame" aria-hidden="true">
+      <div class="case">
+        {%- for post in site.posts %}
+        {% include specimen.html specimen=post.specimen latin=post.latin note=post.summary on=forloop.first %}
+        {%- endfor %}
+        {%- for it in site.data.index %}
+        {% assign first = false %}{% if forloop.first and site.posts.size == 0 %}{% assign first = true %}{% endif %}
+        {% include specimen.html specimen=it.specimen latin=it.latin note=it.note on=first %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-h">
+    <h2 class="sr" id="c-h">Contact</h2>
+    <p class="say" data-in>Vendor, researcher or recruiter? Find us on GitHub to talk about a bug, a write-up or a hunt.</p>
+    <div></div>
+    {%- if site.email != "" %}
+    <a class="addr long" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    {%- else %}
+    <a class="addr" href="https://github.com/{{ site.github }}" aria-label="MAXIVA11 on GitHub">@{{ site.github }}</a>
+    {%- endif %}
+    <div class="corners">
+      <span>Israel &middot; hunts at 03:00 and 15:00</span>
+      <span><a href="https://github.com/{{ site.github }}">GitHub</a>{% if site.linkedin_url != "" %}<a href="{{ site.linkedin_url }}">LinkedIn</a>{% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+    </div>
+  </section>
+</main>
