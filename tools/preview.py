@@ -52,7 +52,7 @@ env = Environment(loader=DictLoader({f: b for (d, f), (fm, b) in files.items() i
 env.filters['relative_url'] = lambda s: BASE + str(s)
 
 posts = []
-for f in sorted(os.listdir(os.path.join(ROOT, '_posts')), reverse=True):
+for f in sorted((x for x in os.listdir(os.path.join(ROOT, '_posts')) if x.endswith('.md')), reverse=True):
     fm, body = split_fm(read(os.path.join(ROOT, '_posts', f)))
     slug = re.sub(r'^\d{4}-\d{2}-\d{2}-', '', f[:-3])
     fm['url'] = '/writeups/' + slug + '/'
@@ -60,7 +60,8 @@ for f in sorted(os.listdir(os.path.join(ROOT, '_posts')), reverse=True):
     fm['content_md'] = body
     posts.append(fm)
 
-data = {f[:-4]: yaml.safe_load(read(os.path.join(ROOT, '_data', f))) for f in os.listdir(os.path.join(ROOT, '_data'))}
+DD = os.path.join(ROOT, '_data')
+data = {f[:-4]: yaml.safe_load(read(os.path.join(DD, f))) for f in os.listdir(DD)} if os.path.isdir(DD) else {}
 site = dict(cfg, posts=posts, data=data, time=dt.datetime.now())
 
 

@@ -43,7 +43,7 @@ main, section, header, footer { overflow-x: clip; }
 .btn:active { transform: translateY(2px); }
 
 /* ---------- hero: the name under an acid plate ---------- */
-.hero { position: relative; height: 100svh; min-height: 640px; display: grid; grid-template-rows: 58% 1fr; }
+.hero { position: relative; height: 100svh; min-height: 640px; display: grid; grid-template-rows: 52% 1fr; }
 .plate { position: relative; overflow: hidden; background: var(--acid);
          clip-path: polygon(0 0, 100% 0, 100% 91%, 86% 88%, 90% 82%, 71% 86%, 76% 78%, 55% 84%, 60% 75%, 37% 81%, 30% 96%, 24% 87%, 0 93%); }
 .plate img { position: absolute; inset: -4% 0 auto 0; width: 100%; height: 112%; object-fit: cover;
@@ -54,17 +54,22 @@ main, section, header, footer { overflow-x: clip; }
 .topnav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ink);
                    transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
 .topnav a:hover::after, .topnav a:focus-visible::after { transform: scaleX(1); }
-.band { display: grid; grid-template-rows: auto 1fr; padding: 18px var(--m) 0; min-width: 0; }
-.band .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.band { display: grid; grid-template-rows: 1fr auto; padding: 18px var(--m) 24px; min-width: 0; }
+.band .row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 28px; padding-bottom: 8px; }
+.band .what { text-align: right; }
 .band .lead { max-width: 36em; }
 .name { align-self: end; font: 400 var(--t-mon)/.98 var(--drip); letter-spacing: -.035em; white-space: nowrap;
         margin: 0 0 6px -.03em; transform-origin: 50% 100%; }
 
-/* the live thing: next hunt on an LED board */
-.led { position: absolute; left: var(--m); top: 18px; z-index: 4; display: flex; align-items: center; gap: 14px;
-       background: var(--ink); color: var(--ground); padding: 10px 14px 10px 16px; }
-.led .lbl { font: 700 var(--t-small)/1.15 var(--face); }
-.led svg { height: 30px; width: auto; }
+/* the counters: CVEs and bounty dollars on LED boards */
+.status { font: 800 var(--t-mid)/1 var(--face); letter-spacing: -.025em; }
+.counters { position: absolute; left: var(--m); top: 24px; z-index: 4; display: flex; gap: 14px; align-items: stretch; }
+.counter { display: flex; align-items: center; gap: 14px; background: var(--ink); color: var(--ground); padding-right: 18px; }
+.counter .lbl { font: 800 clamp(18px, 1.8vw, 26px)/1.05 var(--face); max-width: 6em; }
+.led { padding: 16px 4px 16px 20px; display: grid; place-items: center; }
+.led svg { height: clamp(44px, 6vw, 88px); width: auto; display: none; }
+.led.live svg { display: block; } .led.live .fallback { display: none; }
+.led .fallback { color: var(--acid); font: 800 40px/1 var(--face); }
 .led .off { fill: #262626; } .led .on { fill: var(--acid); }
 
 /* ---------- poster list: what we hunt ---------- */
@@ -136,15 +141,13 @@ main, section, header, footer { overflow-x: clip; }
 .contact .corners a { text-decoration: none; margin-left: 22px; }
 .contact .corners a:hover { color: var(--acid); }
 
-/* ---------- footer: the name returns on the acid field ---------- */
-.foot { background: var(--acid); color: var(--ink);
-        display: grid; grid-template-rows: auto auto auto; padding: 40px var(--m) 20px; }
-.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.cols ul { list-style: none; }
-.cols li:first-child { font-weight: 700; }
-.cols a { text-decoration: none; } .cols a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.foot .big { font: 400 var(--t-mon)/.98 var(--drip); letter-spacing: -.035em; white-space: nowrap; margin: 120px 0 12px -.03em; }
-.foot .legal { font-size: var(--t-small); position: relative; z-index: 4; }
+/* ---------- footer: a slim acid strip ---------- */
+.foot { background: var(--acid); color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+        gap: 12px 32px; padding: 28px var(--m); }
+.foot .credit { max-width: 40em; }
+.foot .links { display: flex; gap: 22px; }
+.foot a { text-decoration: none; font-weight: 700; } .foot a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.foot > * { position: relative; z-index: 4; }
 
 /* ---------- post page ---------- */
 .bar { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--m); background: var(--acid); }
@@ -186,8 +189,6 @@ main, section, header, footer { overflow-x: clip; }
 @supports (animation-timeline: scroll()) {
   .name { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   @keyframes sink { to { transform: scale(.93); } }
-  .foot .big { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  @keyframes rise { from { transform: scale(.94); } to { transform: scale(1); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,7 +203,6 @@ main, section, header, footer { overflow-x: clip; }
   .rules .pin { grid-column: 1 / span 5; }
   .rules .pass { grid-column: 7 / -1; }
   .step:nth-child(even) { margin-left: 0; }
-  .cols { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .names { grid-column: 1 / span 7; } .index > .frame { grid-column: 8 / -1; }
 }
 
@@ -211,7 +211,8 @@ main, section, header, footer { overflow-x: clip; }
   .hero { grid-template-rows: 46svh 1fr; min-height: 560px; }
   .topnav { gap: 16px; top: 16px; }
   .topnav a[href='#contact'] { display: none; }
-  .led { top: 14px; padding: 8px 10px; gap: 10px; } .led svg { height: 22px; } .led .lbl { display: none; }
+  .counters { top: 16px; gap: 10px; flex-direction: column; align-items: flex-start; } .led { padding: 10px 2px 10px 12px; } .led svg { height: 40px; } .counter { padding-right: 14px; }
+  .band .what { text-align: left; }
   .band { padding-top: 14px; }
   .band .row { flex-direction: column; gap: 16px; }
   .name { font-size: 15.6vw; }
@@ -235,11 +236,16 @@ main, section, header, footer { overflow-x: clip; }
   .contact { min-height: 70svh; }
   .contact .addr { font-size: 17vw; margin-bottom: 10svh; }
   .contact .corners { flex-direction: column; } .contact .corners a { margin: 0 18px 0 0; }
-  .foot .big { font-size: 15.6vw; margin-top: 80px; }
   .posthead { padding-top: 40px; }
   .posthead h1 { font-size: 10.5vw; }
   .titlerow { display: block; } .titlerow .when { text-align: left; margin-top: 16px; }
   .postbody { display: flex; flex-direction: column-reverse; padding-top: 48px; }
   .postbody .frame { position: static; margin-bottom: 56px; }
   .prose h2 { font-size: 28px; }
+}
+
+/* ---------- portrait tablet: the plate takes the extra height, no gap above the name ---------- */
+@media (min-width: 701px) and (orientation: portrait) {
+  .hero { height: auto; min-height: 0; grid-template-rows: 64svh auto; }
+  .band { padding-top: 40px; }
 }

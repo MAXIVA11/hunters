@@ -1,28 +1,9 @@
 <footer class="foot grainy">
-  <div class="cols">
-    <ul>
-      <li>On this site</li>
-      <li><a href="{{ '/#writeups' | relative_url }}">Write-ups</a></li>
-      <li><a href="{{ '/#rules' | relative_url }}">Disclosure rules</a></li>
-      <li><a href="{{ '/#hunt' | relative_url }}">What we hunt</a></li>
-    </ul>
-    <ul>
-      <li>Elsewhere</li>
-      <li><a href="https://github.com/{{ site.github }}">GitHub</a></li>
-      {% if site.linkedin_url != "" %}<li><a href="{{ site.linkedin_url }}">LinkedIn</a></li>{% endif %}
-      <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
-    </ul>
-    <ul>
-      <li>Hunting hours</li>
-      <li>03:00 and 15:00</li>
-      <li>Israel time, every day</li>
-    </ul>
-    <ul>
-      <li>The specimens</li>
-      <li>Engravings from Rees, <i>The Cyclopaedia</i>, plates (1820), and Curtis, <i>British Entomology</i>, plate 71 (1825). Public domain, via Wikimedia Commons.</li>
-    </ul>
-  </div>
-  <div></div>
-  <p class="big" aria-hidden="true">MAXIVA11</p>
-  <p class="legal">&copy; {{ site.time | date: "%Y" }} MAXIVA11 Hunters. Vulnerability write-ups go up here only after the vendor ships the fix.</p>
+  <p class="legal">&copy; {{ site.time | date: "%Y" }} MAXIVA11 Hunters</p>
+  <p class="links">
+    <a href="https://github.com/{{ site.github }}">GitHub</a>
+    {% if site.linkedin_url != "" %}<a href="{{ site.linkedin_url }}">LinkedIn</a>{% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </p>
+  <p class="credit">Beetle engravings: Rees, <i>The Cyclopaedia</i> (1820); Curtis, <i>British Entomology</i> (1825). Public domain.</p>
 </footer>

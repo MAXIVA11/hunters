@@ -1,8 +1,6 @@
 # MAXIVA11 Hunters: write-ups site (GitHub Pages, Jekyll)
 title: MAXIVA11 Hunters
-description: >-
-  MAXIVA11 Hunters finds security bugs in Windows software, endpoint agents and cloud
-  platforms, and writes them up once the vendor ships the fix.
+description: Bug and CVE write-ups by MAXIVA11 Hunters.
 url: https://maxiva11.github.io
 baseurl: /hunters
 lang: en
