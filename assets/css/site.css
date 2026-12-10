@@ -58,7 +58,7 @@ main, section, header, footer { overflow-x: clip; }
 .band .row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 28px; padding-bottom: 8px; }
 .band .what { text-align: right; }
 .band .lead { max-width: 36em; }
-.name { align-self: end; font: 400 var(--t-mon)/.98 var(--drip); letter-spacing: -.035em; white-space: nowrap;
+.name { align-self: end; font: 400 clamp(64px, 9.7vw, 172px)/.98 var(--drip); letter-spacing: -.035em; white-space: nowrap;
         margin: 0 0 6px -.03em; transform-origin: 50% 100%; }
 
 /* the counters: CVEs and bounty dollars on LED boards */
@@ -215,7 +215,7 @@ main, section, header, footer { overflow-x: clip; }
   .band .what { text-align: left; }
   .band { padding-top: 14px; }
   .band .row { flex-direction: column; gap: 16px; }
-  .name { font-size: 15.6vw; }
+  .name { font-size: 15.6vw; white-space: normal; } .name span { display: block; }
   .poster li { display: block; margin-bottom: 30px; }
   .poster .w { display: block; font-size: 15vw; }
   .poster .d { display: block; text-align: left; font-size: 16px; margin-top: 2px; }
