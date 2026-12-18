@@ -24,7 +24,7 @@ layout: default
         {{ content }}
       </div>
       <aside class="frame" aria-label="Specimen label">
-        <div class="case">
+        <div class="case{% if page.cves %} tall{% endif %}">
           <figure class="on">
             <span class="pinhead" aria-hidden="true"></span>
             <img src="{{ '/assets/specimens/' | append: page.specimen | append: '.png' | relative_url }}" alt="Engraved {{ page.latin }}, pinned">
@@ -36,7 +36,7 @@ layout: default
                 {% if page.platform %}<li><span>Platform</span>{{ page.platform }}</li>{% endif %}
                 {% if page.vendor %}<li><span>Vendor</span>{{ page.vendor }}</li>{% endif %}
                 {% if page.product %}<li><span>Product</span>{{ page.product }}</li>{% endif %}
-                {% if page.cve %}<li><span>CVE</span>{{ page.cve }}</li>{% endif %}
+                {% if page.cves %}<li><span>CVEs</span><span class="cvelist">{% for c in page.cves %}{{ c }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span></li>{% elsif page.cve %}<li><span>CVE</span>{{ page.cve }}</li>{% endif %}
                 {% if page.severity %}<li><span>Severity</span>{{ page.severity }}</li>{% endif %}
                 {% if page.fixed_in %}<li><span>Fixed in</span>{{ page.fixed_in }}</li>{% endif %}
               </ul>

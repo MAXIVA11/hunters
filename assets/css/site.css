@@ -163,8 +163,9 @@ main, section, header, footer { overflow-x: clip; }
 .posthead .sum { grid-column: 1 / span 7; }
 .postbody .frame { grid-column: 9 / span 4; top: 8vh; }
 .postbody .frame figure { opacity: 1; padding-bottom: 50%; }
+.postbody .frame .case.tall { aspect-ratio: 4 / 6; } .postbody .frame .case.tall figure { padding: 8% 6% 62%; }
 .facts { list-style: none; margin-top: 6px; font-size: var(--t-small); }
-.facts li { display: flex; gap: 8px; } .facts span { min-width: 6.5em; color: var(--muted); }
+.facts li { display: flex; gap: 8px; } .facts span { min-width: 6.5em; color: var(--muted); } .facts span.cvelist { min-width: 0; color: inherit; }
 .prose { grid-column: 1 / span 7; max-width: 62ch; min-width: 0; }
 .prose > :first-child { margin-top: 0; }
 .prose > * + * { margin-top: 1.1em; }
@@ -179,6 +180,10 @@ main, section, header, footer { overflow-x: clip; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .prose a:hover { background: var(--acid); }
+.prose .win { max-width: 26em; margin-block: 2em 2.4em; transform: rotate(-1.2deg); }
+.prose .win .body b { font-weight: 700; }
+.prose blockquote code { background: none; padding: 0; }
+@media (max-width: 700px) { .prose .win .body { font-size: 15px; gap: 10px; padding: 14px 10px 8px; } .prose .win { transform: none; } }
 .endnote { padding: 80px var(--m) var(--gap); display: flex; gap: 16px; flex-wrap: wrap; }
 
 /* ---------- entrances (only when script runs) ---------- */
@@ -240,7 +245,7 @@ main, section, header, footer { overflow-x: clip; }
   .posthead h1 { font-size: 10.5vw; }
   .titlerow { display: block; } .titlerow .when { text-align: left; margin-top: 16px; }
   .postbody { display: flex; flex-direction: column-reverse; padding-top: 48px; }
-  .postbody .frame { position: static; margin-bottom: 56px; }
+  .postbody .frame { position: static; margin-bottom: 56px; align-self: stretch; }
   .prose h2 { font-size: 28px; }
 }
 

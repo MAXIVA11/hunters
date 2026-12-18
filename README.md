@@ -9,11 +9,11 @@ GitHub Pages builds it with Jekyll on every push to `main`. No build step on you
 Only after the vendor has shipped the fix and the advisory is public.
 
 1. Copy `_drafts/vulnerability-writeup-template.md` to `_posts/YYYY-MM-DD-short-name.md`.
-2. Fill in the front matter: `cve` (each post with one adds 1 to the CVE counter; leave it out for a bug without a CVE), `bounty` (US dollars as a plain number, added to the bounty counter), `title` (keep it under about 26 characters so it fits on two lines on a phone), `short` (the name in the home page index), `vendor`, `product`, `cve`, `severity`, `fixed_in`, `advisory`, `summary`, and a `specimen`.
+2. Fill in the front matter: `cve` (each post with one adds 1 to the CVE counter; leave it out for a bug without a CVE), `bounty` (US dollars as a plain number, added to the bounty counter), `title` (keep it under about 26 characters so it fits on two lines on a phone), `short` (the name in the home page index), `vendor`, `product`, `cve`, `severity`, `fixed_in`, `advisory`, `summary`, and a `specimen`. For a post that covers several CVEs, use a `cves:` list instead of `cve`; each entry adds 1 to the counter.
 3. Write the body in Markdown. Images can be GitHub attachment links or files in `assets/`.
 4. Commit and push. Within a minute or two the counters update, "Coming soon" goes away, and the post appears in the Write-ups list on the home page.
 
-Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`. To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 0d0d0d`.
+Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`, `raptor` (the Velociraptor engraving, photo by Diagram Lajard, CC0). To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 0d0d0d`.
 
 ## Other settings
 

@@ -1,10 +1,10 @@
 ---
 layout: default
 ---
-{%- comment -%} Counters come from the write-ups: every post with a cve adds one, every bounty adds its dollars. {%- endcomment -%}
+{%- comment -%} Counters come from the write-ups: a post with a cves list adds one per entry, a post with a single cve adds one, every bounty adds its dollars. {%- endcomment -%}
 {%- assign cve_count = 0 -%}{%- assign bounty_total = 0 -%}
 {%- for p in site.posts -%}
-  {%- if p.cve -%}{%- assign cve_count = cve_count | plus: 1 -%}{%- endif -%}
+  {%- if p.cves -%}{%- assign cve_count = cve_count | plus: p.cves.size -%}{%- elsif p.cve -%}{%- assign cve_count = cve_count | plus: 1 -%}{%- endif -%}
   {%- if p.bounty -%}{%- assign bounty_total = bounty_total | plus: p.bounty -%}{%- endif -%}
 {%- endfor -%}
 <main>
@@ -48,7 +48,7 @@ layout: default
       {%- for post in site.posts %}
       <li data-in style="--d:{{ forloop.index0 | times: 50 }}ms"><a href="{{ post.url | relative_url }}"{% if forloop.first %} class="on"{% endif %}>
         <span class="thumb"><img src="{{ '/assets/specimens/' | append: post.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></span>
-        <span class="n">{{ post.short | default: post.title }}</span><span class="k">{{ post.cve | default: post.kind }} &middot; {{ post.date | date: "%Y" }}</span></a></li>
+        <span class="n">{{ post.short | default: post.title }}</span><span class="k">{% if post.cves %}{{ post.cves.size }} CVEs{% else %}{{ post.cve | default: post.kind }}{% endif %} &middot; {{ post.date | date: "%Y" }}</span></a></li>
       {%- endfor %}
     </ol>
     <div class="frame" aria-hidden="true">
