@@ -13,7 +13,7 @@ Only after the vendor has shipped the fix and the advisory is public.
 3. Write the body in Markdown. Images can be GitHub attachment links or files in `assets/`.
 4. Commit and push. Within a minute or two the counters update, "Coming soon" goes away, and the post appears in the Write-ups list on the home page.
 
-Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`, `raptor` (the Velociraptor engraving, photo by Diagram Lajard, CC0). To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 0d0d0d`.
+Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`, `raptor` (the Velociraptor engraving, photo by Diagram Lajard, CC0), `raptor-skull` (photo by YVC Biology Department, public domain). To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 0d0d0d`.
 
 ## Other settings
 

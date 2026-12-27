@@ -70,7 +70,7 @@ main, section, header, footer { overflow-x: clip; }
 .led svg { height: clamp(44px, 6vw, 88px); width: auto; display: none; }
 .led.live svg { display: block; } .led.live .fallback { display: none; }
 .led .fallback { color: var(--acid); font: 800 40px/1 var(--face); }
-.led .off { fill: #262626; } .led .on { fill: var(--acid); }
+.led .off { fill: var(--acid); opacity: .1; } .led .on { fill: var(--acid); }   /* same hue at low opacity: dark-mode extensions flip a dark grey to light */
 
 /* ---------- poster list: what we hunt ---------- */
 .hunt { padding: var(--gap) var(--m) 0; }
@@ -246,6 +246,7 @@ main, section, header, footer { overflow-x: clip; }
   .titlerow { display: block; } .titlerow .when { text-align: left; margin-top: 16px; }
   .postbody { display: flex; flex-direction: column-reverse; padding-top: 48px; }
   .postbody .frame { position: static; margin-bottom: 56px; align-self: stretch; }
+  .postbody .frame .case.tall { aspect-ratio: 4 / 7; } .postbody .frame .case.tall figure { padding: 6% 6% 100%; }
   .prose h2 { font-size: 28px; }
 }
 
