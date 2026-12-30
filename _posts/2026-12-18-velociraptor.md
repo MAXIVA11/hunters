@@ -1,40 +1,26 @@
 ---
-title: "It was a Velociraptor"
-short: Velociraptor
+title: "Four CVEs in Velociraptor"
 date: 2026-12-18
-kind: write-up
 vendor: Rapid7 / Velocidex
 product: Velociraptor 0.77.4
-cves:
-  - CVE-2026-149145
-  - CVE-2026-147838
-  - CVE-2026-148113
-  - CVE-2026-148623
-severity: 2 High, 2 Medium
+bugs:
+  - { cve: CVE-2026-149145, score: 8.7, level: High, what: "A tenant administrator takes over the root org" }
+  - { cve: CVE-2026-147838, score: 7.7, level: High, what: "A change of letter case opens other tenants’ files" }
+  - { cve: CVE-2026-148113, score: 6.5, level: Medium, what: "A read-only user can stop the server" }
+  - { cve: CVE-2026-148623, score: 4.9, level: Medium, what: "A stored secret leaks to people allowed to use it" }
 fixed_in: 0.77.5
 advisory: https://docs.velociraptor.app/announcements/advisories/
-bounty: 0
 specimen: raptor
-latin: Velociraptor mongoliensis
-summary: "Four CVEs in Velociraptor, the open-source DFIR server: a tenant admin who takes over the root org, a case trick that opens other tenants' files, a reader who can kill the server, and a secret that leaks to the people allowed to use it. All fixed in 0.77.5."
+summary: "The first round in Velociraptor, an open-source server for investigating security incidents. The worst bug lets the administrator of one tenant take over the whole server. All four are fixed in 0.77.5."
 ---
 
 Velociraptor is the endpoint forensics and incident response server from Velocidex, now part of Rapid7. One server can host many organisations, each with its own users, endpoints and evidence. In a multi-tenant setup, Velociraptor's permission checks are the only thing keeping one tenant's evidence away from the next.
 
 We built 0.77.4 from source in a lab, read every one of its 46 published advisories first, then went looking for the cracks they hadn't found. Eight reports went to Rapid7 on 6 December. Four of them are now CVEs.
 
-<div class="win" role="img" aria-label="Win95 window: kill_list.exe, Velociraptor by Rapid7, 4 of 4 confirmed">
-  <div class="bar"><span>kill_list.exe</span><span class="x" aria-hidden="true">&times;</span></div>
-  <div class="body">
-    <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="14" y="13" width="4" height="11" fill="#000080"/><rect x="14" y="7" width="4" height="4" fill="#000080"/></svg>
-    <div>Target: Velociraptor by Rapid7<br><b>4 of 4 confirmed.</b><br>CVE-2026-149145 &middot; High 8.7<br>CVE-2026-147838 &middot; High 7.7<br>CVE-2026-148113 &middot; Medium 6.5<br>CVE-2026-148623 &middot; Medium 4.9</div>
-  </div>
-  <div class="btns"><span>Extinct</span></div>
-</div>
+## The tenant admin who became the server {#cve-2026-149145}
 
-## 01. The tenant admin who became the server
-
-> **CVE-2026-149145** &middot; High 8.7 &middot; needs: administrator in any child org
+> CVE-2026-149145, High 8.7. Needs an administrator account in any child org.
 
 The `query()` plugin has a `runas` argument for impersonation. It checked that the caller was allowed to impersonate, but never checked *who* they were impersonating. Any name worked, including `VelociraptorServer`, the reserved name of the server superuser. And the ACL manager says yes to everything when the principal string matches that name.
 
@@ -49,9 +35,9 @@ SELECT * FROM query(runas='VelociraptorServer', query={
 
 A root administrator controls every tenant on the server. Server hardening (`prevent_execve`, denied plugins, the file sandbox) didn't help, and the audit log recorded the action as `VelociraptorServer`.
 
-## 02. /Orgs is not /orgs
+## /Orgs is not /orgs {#cve-2026-147838}
 
-> **CVE-2026-147838** &middot; High 7.7 &middot; needs: an analyst who can run VQL
+> CVE-2026-147838, High 7.7. Needs an analyst who can run VQL.
 
 The `fs` accessor keeps VQL users out of `/acl`, `/config`, `/orgs`, `/secrets` and `/users` with a deny list. The deny list was checked against the path exactly as typed, and on Linux that check is case-sensitive. When the open failed, the accessor helpfully retried with the correct case and opened the real file.
 
@@ -63,9 +49,9 @@ The `fs` accessor keeps VQL users out of `/acl`, `/config`, `/orgs`, `/secrets` 
 
 Windows servers weren't affected, because there the check already ignores case.
 
-## 03. One request, whole server down
+## One request, whole server down {#cve-2026-148113}
 
-> **CVE-2026-148113** &middot; Medium 6.5 &middot; needs: `reader`, the lowest role
+> CVE-2026-148113, Medium 6.5. Needs the `reader` role, the lowest one.
 
 `SearchFile` took an unsigned 64-bit offset and cast it to a signed one. Send `18446744073709551615` and it becomes `-1`. On a backwards search the code then ran `make([]byte, offset)` with that negative length, and Go panicked.
 
@@ -76,9 +62,9 @@ panic: runtime error: makeslice: len out of range
 
 The gRPC server had no panic recovery, so that one panic ended the whole frontend process: the GUI, the API and every endpoint connection, for every org. With an automatic restart, the attacker just sends it again.
 
-## 04. The secret you could use but not see
+## The secret you could use but not see {#cve-2026-148623}
 
-> **CVE-2026-148623** &middot; Medium 4.9 &middot; needs: permission to use an HTTP secret
+> CVE-2026-148623, Medium 4.9. Needs permission to use an HTTP secret.
 
 Velociraptor's secrets let someone use a credential without seeing it. `http_client(url='secret://...')` made a shallow copy of its arguments, then merged the secret's headers, params and cookies into the dicts the caller had passed in. Same pointers, so the secret landed in the caller's own variables:
 
@@ -95,7 +81,7 @@ The request didn't even have to succeed. A tenant admin who was only allowed to 
 
 Four reports were closed as by design. Rapid7's reasons included that clients aren't trusted, that users are trusted collaborators, that an export password isn't treated as a secret, and that basic auth isn't meant for untrusted tenant admins. Fair enough, and it's why we now read a product's threat model before writing a single report.
 
-## Timeline
+## Timeline {#timeline}
 
 - **6 Dec 2026** Eight reports sent to Rapid7, built and tested on 0.77.4.
 - **9 Dec** The runas impersonation bug, first declined, is reopened and gets a CVE. The secrets leak is confirmed.
@@ -103,7 +89,7 @@ Four reports were closed as by design. Rapid7's reasons included that clients ar
 - **16 Dec** Velociraptor 0.77.5 ships with all four fixes, and the advisories go up.
 - **18 Dec** This write-up.
 
-## Fix
+## Fix {#fix}
 
 Update to **0.77.5** or later. If you run Velociraptor multi-tenant, do it today.
 

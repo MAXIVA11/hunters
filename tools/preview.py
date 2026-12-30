@@ -82,7 +82,7 @@ fm, body = split_fm(read(os.path.join(ROOT, 'index.html')))
 page = dict(fm, title=None)
 write('index.html', render_layout(fm['layout'], page, env.from_string(jekyllish(body)).render(site=site, page=page)))
 for p in posts:
-    html = markdown.markdown(p['content_md'], extensions=['fenced_code', 'tables'])
+    html = markdown.markdown(p['content_md'], extensions=['fenced_code', 'tables', 'attr_list', 'sane_lists'])
     write(p['url'].strip('/') + '/index.html', render_layout('post', p, html))
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, BASE.strip('/'), 'assets'))
 print('preview built:', OUT, 'posts', len(posts))

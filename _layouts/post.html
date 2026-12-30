@@ -1,53 +1,35 @@
 ---
 layout: default
 ---
-<main>
-  <header class="bar grainy">
-    <a class="mark" href="{{ '/' | relative_url }}" aria-label="MAXIVA11 Hunters home">MAXIVA11</a>
-    <nav aria-label="Site">
-      <a href="{{ '/#writeups' | relative_url }}">Write-ups</a>
-      <a href="https://github.com/{{ site.github }}">GitHub</a>
+{% include header.html %}
+<main id="main">
+  <div class="title post"><div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    <dl>
+      {% if page.product %}<div><dt>Product</dt><dd>{{ page.product }}</dd></div>{% endif %}
+      {% if page.fixed_in %}<div><dt>Fixed in</dt><dd>{{ page.fixed_in }}</dd></div>{% endif %}
+      <div><dt>Published</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>
+      {% if page.advisory %}<div><dt>Vendor</dt><dd><a href="{{ page.advisory }}">Read the advisory</a></dd></div>{% endif %}
+    </dl>
+  </div></div>
+  <div class="read"><div class="wrap">
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">On this page</h2>
+      <ol>
+        {%- for b in page.bugs %}
+        <li><a href="#{{ b.cve | downcase }}"><b class="{{ b.level | downcase }}">{{ b.score }}</b><span>{{ b.what }}</span></a></li>
+        {%- endfor %}
+        {% if content contains 'id="timeline"' %}<li><a href="#timeline"><b></b><span>Timeline</span></a></li>{% endif %}
+        {% if content contains 'id="fix"' %}<li><a href="#fix"><b></b><span>How to fix it</span></a></li>{% endif %}
+      </ol>
     </nav>
-  </header>
-
-  <article>
-    <div class="posthead">
-      <div class="titlerow">
-        <h1 data-in>{{ page.title }}</h1>
-        <p class="when" data-in style="--d:60ms">{{ page.kind | default: "write-up" }}<br>{{ page.date | date: "%-d %B %Y" }}</p>
-      </div>
-      {% if page.summary %}<p class="sum" data-in style="--d:80ms">{{ page.summary }}</p>{% endif %}
-    </div>
-    <div class="postbody">
-      <div class="prose">
-        {{ content }}
-      </div>
-      <aside class="frame" aria-label="Specimen label">
-        <div class="case{% if page.cves %} tall{% endif %}">
-          <figure class="on">
-            <span class="pinhead" aria-hidden="true"></span>
-            <img src="{{ '/assets/specimens/' | append: page.specimen | append: '.png' | relative_url }}" alt="Engraved {{ page.latin }}, pinned">
-            <figcaption>
-              <b>{{ page.latin }}</b>
-              <ul class="facts">
-                <li><span>Pinned</span>{{ page.date | date: "%-d %B %Y" }}</li>
-                {% if page.kind %}<li><span>Kind</span>{{ page.kind }}</li>{% endif %}
-                {% if page.platform %}<li><span>Platform</span>{{ page.platform }}</li>{% endif %}
-                {% if page.vendor %}<li><span>Vendor</span>{{ page.vendor }}</li>{% endif %}
-                {% if page.product %}<li><span>Product</span>{{ page.product }}</li>{% endif %}
-                {% if page.cves %}<li><span>CVEs</span><span class="cvelist">{% for c in page.cves %}{{ c }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span></li>{% elsif page.cve %}<li><span>CVE</span>{{ page.cve }}</li>{% endif %}
-                {% if page.severity %}<li><span>Severity</span>{{ page.severity }}</li>{% endif %}
-                {% if page.fixed_in %}<li><span>Fixed in</span>{{ page.fixed_in }}</li>{% endif %}
-              </ul>
-            </figcaption>
-          </figure>
-        </div>
-      </aside>
-    </div>
-    <div class="endnote">
-      {% if page.advisory %}<a class="btn" href="{{ page.advisory }}">Vendor advisory</a>{% endif %}
-      {% if page.original %}<a class="btn" href="{{ page.original }}">Original on GitHub</a>{% endif %}
-      <a class="btn" href="{{ '/#writeups' | relative_url }}">All write-ups</a>
-    </div>
-  </article>
+    <article class="prose">
+      {{ content }}
+    </article>
+  </div></div>
+  {%- assign others = 0 %}
+  {%- for post in site.posts %}{% if post.url != page.url and others == 0 %}{% assign others = 1 %}
+  <a class="more" href="{{ post.url | relative_url }}"><span class="wrap"><span class="t"><span class="k">Read another write-up</span><strong>{{ post.title }}</strong></span><img src="{{ '/assets/specimens/' | append: post.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></span></a>
+  {%- endif %}{% endfor %}
 </main>

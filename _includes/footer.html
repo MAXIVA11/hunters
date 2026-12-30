@@ -1,9 +1,5 @@
-<footer class="foot grainy">
-  <p class="legal">&copy; {{ site.time | date: "%Y" }} MAXIVA11 Hunters</p>
-  <p class="links">
-    <a href="https://github.com/{{ site.github }}">GitHub</a>
-    {% if site.linkedin_url != "" %}<a href="{{ site.linkedin_url }}">LinkedIn</a>{% endif %}
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-  </p>
-  <p class="credit">Beetle engravings: Rees, <i>The Cyclopaedia</i> (1820); Curtis, <i>British Entomology</i> (1825). Velociraptor: photos by Diagram Lajard (CC0) and YVC Biology Department (public domain), re-inked.</p>
-</footer>
+<footer class="foot"><div class="wrap">
+  <p class="big">{{ site.author }}</p>
+  <p class="links"><a href="https://github.com/{{ site.github }}">GitHub</a>{% if site.linkedin_url != "" %}<a href="{{ site.linkedin_url }}">LinkedIn</a>{% endif %}{% if site.email != "" %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+  <p class="credit">Velociraptor pictures: photos by Diagram Lajard (CC0) and YVC Biology Department (public domain), redrawn.</p>
+</div></footer>

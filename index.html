@@ -1,63 +1,28 @@
 ---
 layout: default
 ---
-{%- comment -%} Counters come from the write-ups: a post with a cves list adds one per entry, a post with a single cve adds one, every bounty adds its dollars. {%- endcomment -%}
-{%- assign cve_count = 0 -%}{%- assign bounty_total = 0 -%}
-{%- for p in site.posts -%}
-  {%- if p.cves -%}{%- assign cve_count = cve_count | plus: p.cves.size -%}{%- elsif p.cve -%}{%- assign cve_count = cve_count | plus: 1 -%}{%- endif -%}
-  {%- if p.bounty -%}{%- assign bounty_total = bounty_total | plus: p.bounty -%}{%- endif -%}
-{%- endfor -%}
-<main>
-  <header class="hero">
-    <div class="plate grainy">
-      <img src="{{ '/assets/specimens/plate-goliath.png' | relative_url }}" width="1800" height="2283"
-           alt="Engraved plate of two Goliath beetles, printed in black on acid green">
-        <div class="counters" data-in style="--d:160ms">
-          <div class="counter">
-            <div class="led" data-count="{{ cve_count }}">
-              <svg role="img" aria-label="{{ cve_count }} CVEs"></svg>
-              <span class="fallback">{{ cve_count }}</span>
-            </div>
-            <span class="lbl">CVE{% if cve_count != 1 %}s{% endif %}</span>
-          </div>
-          <div class="counter">
-            <div class="led" data-count="{{ bounty_total }}" data-prefix="$">
-              <svg role="img" aria-label="{{ bounty_total }} US dollars in bounties"></svg>
-              <span class="fallback">${{ bounty_total }}</span>
-            </div>
-            <span class="lbl">in bounties</span>
-          </div>
-        </div>
-      <nav class="topnav" aria-label="Elsewhere">
-        {% if site.posts.size > 0 %}<a class="keep" href="#writeups">Write-ups</a>{% endif %}
-        <a class="keep" href="https://github.com/{{ site.github }}">GitHub</a>
-      </nav>
-    </div>
-    <div class="band">
-      <h1 class="name">MAXIVA11 <span>Hunters</span></h1>
-      <div class="row">
-        <p class="status" data-in>{% if site.posts.size == 0 %}Coming soon.{% else %}Latest write-ups below.{% endif %}</p>
+{% include header.html %}
+<main id="main">
+  <div class="title"><div class="wrap"><h1>Vulnerability write-ups</h1></div></div>
+  {% include path.html %}
+  <section class="list" id="writeups" aria-labelledby="w-h"><div class="wrap">
+    <h2 id="w-h">All write-ups</h2>
+    {%- for post in site.posts %}
+    <article>
+      <a class="pic" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/specimens/' | append: post.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></a>
+      <div class="txt">
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="facts"><span>{{ post.date | date: "%-d %B %Y" }}</span>{% if post.fixed_in %}<span>Fixed in {{ post.fixed_in }}</span>{% endif %}</p>
+        <p class="sum">{{ post.summary }}</p>
+        {%- if post.bugs %}
+        <ul class="bugs">
+          {%- for b in post.bugs %}
+          <li><a href="{{ post.url | relative_url }}#{{ b.cve | downcase }}"><b class="{{ b.level | downcase }}">{{ b.score }}</b><span class="what">{{ b.what }}</span><span class="id">{{ b.cve }}</span></a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
       </div>
-    </div>
-  </header>
-
-  {%- if site.posts.size > 0 %}
-  <section class="index" id="writeups" aria-labelledby="w-h">
-    <h2 class="h2" id="w-h" data-in>Write-ups</h2>
-    <ol class="names" reversed>
-      {%- for post in site.posts %}
-      <li data-in style="--d:{{ forloop.index0 | times: 50 }}ms"><a href="{{ post.url | relative_url }}"{% if forloop.first %} class="on"{% endif %}>
-        <span class="thumb"><img src="{{ '/assets/specimens/' | append: post.specimen | append: '.png' | relative_url }}" alt="" loading="lazy"></span>
-        <span class="n">{{ post.short | default: post.title }}</span><span class="k">{% if post.cves %}{{ post.cves.size }} CVEs{% else %}{{ post.cve | default: post.kind }}{% endif %} &middot; {{ post.date | date: "%Y" }}</span></a></li>
-      {%- endfor %}
-    </ol>
-    <div class="frame" aria-hidden="true">
-      <div class="case">
-        {%- for post in site.posts %}
-        {% include specimen.html specimen=post.specimen latin=post.latin note=post.summary on=forloop.first %}
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-  {%- endif %}
+    </article>
+    {%- endfor %}
+  </div></section>
 </main>
