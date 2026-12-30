@@ -8,12 +8,14 @@ GitHub Pages builds it with Jekyll on every push to `main`. No build step on you
 
 Only after the vendor has shipped the fix and the advisory is public.
 
+A Critical bug (CVSS 9.0 or higher) always gets its own full write-up, named after its CVE (`_posts/YYYY-MM-DD-cve-2026-xxxxx.md`). Lower bugs of the same round can share one.
+
 1. Copy `_drafts/vulnerability-writeup-template.md` to `_posts/YYYY-MM-DD-short-name.md`.
 2. Fill in the front matter. Each line under `bugs:` appears on the home page and in the "On this page" list, and links to the heading with the same CVE id.
-3. Write the body in Markdown. Images can be GitHub attachment links or files in `assets/`.
+3. Write the body in Markdown. Images can be GitHub attachment links or files in `assets/writeups/`. A long write-up can list more headings for "On this page" under `sections:` (`id` and `title`).
 4. Commit and push. The write-up appears on the home page within a minute or two.
 
-Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`, `raptor` (the Velociraptor engraving, photo by Diagram Lajard, CC0), `raptor-skull` (photo by YVC Biology Department, public domain). To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 07303a`.
+Specimens (`specimen:` value, file in `assets/specimens/`): `goliath`, `magnus`, `hercules`, `chorinaeus`, `molossus`, `tityus`, `sacer`, `burying`, `raptor` (the Velociraptor engraving, photo by Diagram Lajard, CC0), `raptor-skull` and `raptor-jaws` (photo by YVC Biology Department, public domain). To add more, put a public-domain plate in `tools/src/`, add a box to `tools/specimens.py` and run `python -I tools/specimens.py tools/src assets 07303a`.
 
 ## The four screens on the home page
 

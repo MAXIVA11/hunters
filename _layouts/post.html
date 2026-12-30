@@ -20,6 +20,9 @@ layout: default
         {%- for b in page.bugs %}
         <li><a href="#{{ b.cve | downcase }}"><b class="{{ b.level | downcase }}">{{ b.score }}</b><span>{{ b.what }}</span></a></li>
         {%- endfor %}
+        {%- for s in page.sections %}
+        <li><a href="#{{ s.id }}"><b></b><span>{{ s.title }}</span></a></li>
+        {%- endfor %}
         {% if content contains 'id="timeline"' %}<li><a href="#timeline"><b></b><span>Timeline</span></a></li>{% endif %}
         {% if content contains 'id="fix"' %}<li><a href="#fix"><b></b><span>How to fix it</span></a></li>{% endif %}
       </ol>

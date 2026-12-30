@@ -1,10 +1,9 @@
 ---
-title: "Six more CVEs in Velociraptor"
+title: "Five more CVEs in Velociraptor"
 date: 2026-12-27
 vendor: Rapid7 / Velocidex
 product: Velociraptor 0.77.5
 bugs:
-  - { cve: CVE-2026-156984, score: 9.6, level: Critical, what: "A failed login takes over the administrator" }
   - { cve: CVE-2026-156986, score: 6.8, level: Medium, what: "The letter ſ gets past the deny list" }
   - { cve: CVE-2026-156988, score: 6.5, level: Medium, what: "A tenant administrator impersonates a root administrator" }
   - { cve: CVE-2026-156985, score: 5.5, level: Medium, what: "A tenant shares a secret it does not own" }
@@ -13,32 +12,12 @@ bugs:
 fixed_in: 0.77.6
 advisory: https://docs.velociraptor.app/announcements/advisories/v0.77/
 specimen: raptor-skull
-summary: "Velociraptor is an open-source server for investigating security incidents. The worst bug lets somebody without an account run JavaScript in a root administrator's session. All six are fixed in 0.77.6."
+summary: "Velociraptor is an open-source server for investigating security incidents. These five bugs let its users read, change or take over things that belong to other users and tenants. All five are fixed in 0.77.6."
 ---
 
-In [the first write-up](/hunters/writeups/velociraptor/) we covered four Velociraptor CVEs that were fixed in 0.77.5. When that release came out, we tested the official build in our lab, starting with the fixes. Two of them could be bypassed, and the same round turned up four new bugs.
+In [the first write-up](/hunters/writeups/velociraptor/) we covered four Velociraptor CVEs that were fixed in 0.77.5. When that release came out, we tested the official build in our lab, starting with the fixes. Two of them could be bypassed, and the same round turned up four new bugs. The most serious one, CVE-2026-156984, has [its own write-up](/hunters/writeups/cve-2026-156984/). The other five are below.
 
 One server can host many organisations, each with its own users and evidence. Below, "root" is the main org that manages the server, and a "child org" is one tenant.
-
-## A failed login that takes over the administrator {#cve-2026-156984}
-
-> CVE-2026-156984, Critical 9.6. Needs network access to the GUI, no account.
-
-Velociraptor has a debug server under `/debug/`, open only to root administrators. One of its pages shows the server's recent log lines. The page wrote those lines into the browser without escaping them, so HTML inside a log line became part of the page.
-
-A failed login is also a log line, and it contains the username exactly as it was typed. An attacker without an account could send one login attempt with HTML as the username:
-
-```
-curl -k -u '<img src=x onerror=...>:x' \
-  https://velociraptor.example:8889/api/v1/GetUserUITraits
-HTTP 401
-```
-
-The login fails and the script waits in the log. It runs when a root administrator opens the log page, with that administrator's rights. In our lab it created a new root administrator, and the attacker then logged in with that account. From there they control every tenant and can run commands on the enrolled endpoints.
-
-The administrator has to open the page while the line is among the last 1,000 or so in the log, but the attacker can send it again at any time. We tested this with the default Basic login on Windows and Linux.
-
-If you can't update yet, Rapid7's workaround is to download the profiles with the `everything.zip` link and read them offline.
 
 ## The deny list and the letter ſ {#cve-2026-156986}
 
@@ -115,7 +94,7 @@ The same account was refused when it tried to edit the notebook or delete the ti
 
 - **17 Dec 2026** Velociraptor 0.77.5 is released.
 - **18 Dec** Eight reports sent to Rapid7. Two of them did not become CVEs.
-- **21 Dec** Rapid7 accepts six and reserves the CVEs.
+- **21 Dec** Rapid7 accepts six, including CVE-2026-156984, and reserves the CVEs.
 - **22 Dec** Velociraptor 0.77.6 is released with the fixes.
 - **25 Dec** The advisories are published.
 - **27 Dec** This write-up.
@@ -124,4 +103,4 @@ The same account was refused when it tried to edit the notebook or delete the ti
 
 Update to **0.77.6** or later. If you updated to 0.77.5 after our first write-up, you still need this one.
 
-Thanks to Mike Cohen, the Velocidex team and the Rapid7 PSIRT for fixing all six within days.
+Thanks to Mike Cohen, the Velocidex team and the Rapid7 PSIRT for fixing all of them within days.
