@@ -1,7 +1,7 @@
 {%- comment -%} The four screens on the home page. One bug, told by following the attacker's text (always the coral thing) from screen to screen. To feature another bug, change the text here. {%- endcomment -%}
 <section class="path" aria-labelledby="path-h">
   <div class="wrap">
-    <h2 id="path-h">How a failed login became an administrator</h2>
+    <h2 id="path-h">How a failed login became a shell on the server</h2>
     <p class="about">CVE-2026-156984 in Velociraptor. Rated 9.6 out of 10, fixed in 0.77.6.</p>
     <ol id="steps">
       <li class="on">
@@ -29,11 +29,10 @@
         </div>
       </li>
       <li>
-        <button type="button" aria-expanded="false"><b>The attacker is an administrator too</b><span>The script adds a new root administrator. The attacker signs in with it.</span></button>
-        <div class="screen" role="img" aria-label="User list with a new administrator added by the script">
-          <div class="win"><p class="addr">velociraptor.example:8889</p>
-            <div class="users"><p class="wt">Users</p>
-              <p><b>root_admin</b><span>Administrator</span></p><p><b>anna</b><span>Analyst</span></p><p><b>david</b><span>Reader</span></p><p class="hot"><b>new_root_admin</b><span>Administrator</span></p></div></div>
+        <button type="button" aria-expanded="false"><b>The attacker gets a shell on the server</b><span>The script makes the server run a command that connects back to the attacker.</span></button>
+        <div class="screen" role="img" aria-label="The attacker's terminal with a shell on the Velociraptor server">
+          <div class="win dark"><p class="addr">Attacker's terminal</p>
+            <div class="log"><p>Waiting for a connection</p><p>Connection from velociraptor.example</p><p class="hot">The attacker's commands run here, on the server</p><p>$ hostname</p><p>velociraptor.example</p></div></div>
         </div>
       </li>
     </ol>
